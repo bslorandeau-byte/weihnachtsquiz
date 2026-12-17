@@ -95,14 +95,14 @@ input[type=text]{width:100%;padding:14px 18px;font-size:20px;border-radius:16px;
    photo: true  -> auf dem Laptop kannst du ein Foto für die Auflösung wählen
    ====================================================================== */
 const QUESTIONS = [
-  {type:'number', q:'Wie viele Liter Glühwein trinkt jede Person in Deutschland im Schnitt pro Saison?',
-   unit:'Liter', answer:0.8,
-   note:'Rund 64 Millionen Liter Glühwein werden pro Saison allein im Supermarkt verkauft. Das sind etwa 0,8 Liter pro Kopf, und der Weihnachtsmarkt kommt noch obendrauf! 🍷'},
+  {type:'number', q:'Wie viele Liter Glühwein trinkt ein Erwachsener in Deutschland im Schnitt pro Saison?',
+   unit:'Liter', answer:1.6,
+   note:'Rund 50 Millionen Liter auf Weihnachtsmärkten plus 64 Millionen aus dem Supermarkt. Das sind etwa 1,6 Liter oder 8 Tassen pro Erwachsenem 🍷'},
   {type:'number', q:'Wie oft wurde „All I Want for Christmas Is You“ allein an Heiligabend 2025 in Deutschland gestreamt?',
    unit:'Streams', answer:6780000,
    note:'Rund 6,78 Millionen Mal, an einem einzigen Tag! Knapp dahinter: „Last Christmas“ mit 6,47 Millionen.'},
   {type:'people', q:'Wer von uns war beim allerersten gemeinsamen Weihnachtsmarkt 2021 dabei?', photo:true,
-   extraNames:['André','Susi'], answerNames:['Leonie','Marie','Lynn','André','Susi'],
+   extraNames:['André','Susi'], answerNames:['Leonie','Marie','Lynn','André','Susi','Shun'],
    note:'Weihnachtsmarkt 2021, so sah das damals aus 📸'},
   {type:'number', q:'In welchem Jahr erschien „Last Christmas“ von Wham!?', unit:'', answer:1984, plain:true,
    note:'Im Dezember 1984. Auf Platz 1 in Großbritannien landete der Song aber erst am 1. Januar 2021, 36 Jahre später!'},
@@ -114,6 +114,9 @@ const QUESTIONS = [
   {type:'choice', q:'Was essen die meisten Deutschen an Heiligabend?',
    options:['Gans','Raclette','Kartoffelsalat mit Würstchen','Fondue'], correct:2,
    note:'Der Klassiker schlechthin: Kartoffelsalat mit Würstchen 🌭'},
+  {type:'choice', q:'Was verschenken die Deutschen zu Weihnachten am meisten?',
+   options:['Socken','Gutscheine oder Geld','Bücher','Süßigkeiten'], correct:1,
+   note:'Fast jede zweite Person (48 %) verschenkt Gutscheine oder Geld. Romantik ist eben auch eine Frage der Planung 😄'},
   {type:'number', q:'Wie viele echte Weihnachtsbäume werden in Deutschland pro Jahr verkauft?',
    unit:'Bäume', answer:24000000,
    note:'Rund 23 bis 25 Millionen Bäume pro Jahr, etwa 19 Millionen davon aus Deutschland. Die meisten anderen kommen aus Dänemark 🎄'}

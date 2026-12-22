@@ -4,84 +4,114 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weihnachtsquiz</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.3.1/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@5.3.1/latin-700-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5.3.1/latin-400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5.3.1/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lato@5.3.1/latin-900.css">
 <style>
-:root{--pine:#0d3b2c;--pine2:#145440;--red:#c8102e;--red2:#e23b4e;--gold:#f2c14e;--cream:#fff8ec;--ink:#fff8ec;--muted:#b9d3c6;--ok:#3ccf7a}
+:root{--red:#a0141e;--red2:#7d0e17;--stripe:#ead7c3;--paper:#fbf4e4;--ink:#3b1d17;--muted:#8a6b5c;--green:#2f6b3f;--ok:#2f6b3f;--gold:#b8862b;--line:#e3d3bb}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:radial-gradient(ellipse at top,#1b6b50 0%,var(--pine) 55%,#082419 100%) fixed;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.deco{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
-h1{font-size:clamp(44px,8vw,96px);color:var(--gold);text-shadow:0 3px 0 #7a1020}
-h2{font-size:clamp(30px,4.5vw,56px)}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:17px/1.5 Lato,system-ui,sans-serif;overflow-x:clip;
+  background:repeating-linear-gradient(90deg,var(--red) 0 22px,var(--stripe) 22px 44px) fixed}
+h1,h2,.deco{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.05;margin:0;color:var(--red)}
+h1{font-size:clamp(40px,7vw,84px);font-style:italic}
+h2{font-size:clamp(28px,4vw,48px);font-style:italic}
 button,input{font:inherit}
-button{cursor:pointer;border:0;border-radius:999px;padding:14px 28px;min-height:48px;font-weight:900;background:var(--red);color:#fff;box-shadow:0 4px 0 #7a1020;transition:transform .1s}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 #7a1020}
-button.gold{background:var(--gold);color:#3a2300;box-shadow:0 4px 0 #a37514}
-button.ghost{background:transparent;color:var(--cream);box-shadow:none;border:2px solid #ffffff55}
+button{cursor:pointer;border:0;border-radius:999px;padding:14px 28px;min-height:48px;font-weight:900;background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red2);transition:transform .1s}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
+button.gold{background:var(--red);color:#fff}
+button.ghost{background:transparent;color:var(--red);box-shadow:none;border:2px solid var(--red)}
 button:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-input[type=text]{width:100%;padding:14px 18px;font-size:20px;border-radius:16px;border:3px solid var(--gold);background:#fffdf6;color:#222}
-.wrap{max-width:1240px;margin:0 auto;padding:24px clamp(16px,3vw,40px) 120px;position:relative;z-index:1}
-.card{background:#ffffff12;border:1px solid #ffffff22;border-radius:24px;padding:22px}
+input[type=text]{width:100%;padding:14px 18px;font-size:20px;border-radius:14px;border:2px solid var(--red);background:#fffdf7;color:var(--ink)}
+.wrap{max-width:1240px;margin:clamp(28px,min(6vw,6vh),70px) auto clamp(110px,12vw,140px);padding:calc(clamp(90px,min(12vw,15vh),160px)*1.25 + 14px) clamp(18px,4vw,56px) 40px;position:relative;z-index:1;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(0deg,#0000 0 2px,#a0806010 2px 3px),repeating-linear-gradient(90deg,#0000 0 2px,#a0806010 2px 3px);
+  box-shadow:0 10px 40px #3b0a0a55;width:calc(100% - clamp(36px,10vw,160px))}
+.mistle{position:absolute;top:0;left:50%;transform:translateX(-50%);width:clamp(90px,min(12vw,15vh),160px);pointer-events:none}
+.card{background:#fff9ee;border:1px solid var(--line);border-radius:18px;padding:22px}
 .center{text-align:center}
 .muted{color:var(--muted)}
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#ffffff1c;font-weight:700}
-.chip.on{background:var(--ok);color:#06301a}
-.chip.sel{background:var(--gold);color:#3a2300}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#f1e4cf;color:var(--ink);font-weight:700;border:1px solid var(--line)}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.chip.sel{background:var(--red);color:#fff;border-color:var(--red)}
 .chip.small{padding:3px 10px;font-size:14px}
 .badge{display:inline-block;background:var(--red);color:#fff;border-radius:999px;padding:2px 12px;font-weight:900;font-size:15px}
-.qtext{font-size:clamp(26px,3.6vw,46px);font-weight:900;line-height:1.15;margin:14px 0 24px}
+.qtext{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,3.6vw,46px);font-weight:700;line-height:1.15;margin:14px 0 24px;color:var(--ink)}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.opt{border-radius:20px;padding:18px 20px;font-weight:900;font-size:clamp(20px,2.2vw,28px);color:#fff;text-align:left;box-shadow:0 4px 0 #0005}
-.c0{background:#c8102e}.c1{background:#1f7a4d}.c2{background:#b8860b}.c3{background:#2b5fa8}.c4{background:#7b3fa0}.c5{background:#a8452b}
+.opt{border-radius:16px;padding:18px 20px;font-weight:900;font-size:clamp(20px,2.2vw,28px);color:#fff;text-align:left;box-shadow:0 3px 0 #0003}
+.c0{background:#a0141e}.c1{background:#2f6b3f}.c2{background:#b8862b}.c3{background:#28466e}.c4{background:#6d3b5e}.c5{background:#8a4a24}
 .opt.dim{opacity:.35}
-.opt.right{outline:5px solid var(--gold);outline-offset:3px}
-.bar{height:34px;border-radius:12px;background:var(--gold);transition:width .8s cubic-bezier(.2,.8,.2,1);min-width:6px}
+.opt.right{outline:4px solid var(--ink);outline-offset:3px}
+.rv .opt{padding:12px 16px;font-size:clamp(18px,1.8vw,24px)}
+.bar{height:30px;border-radius:10px;background:var(--red);transition:width .8s cubic-bezier(.2,.8,.2,1);min-width:6px}
 .lb{display:grid;gap:10px}
-.lbrow{display:grid;grid-template-columns:44px minmax(0,220px) minmax(0,1fr) 110px;gap:12px;align-items:center;font-weight:900;font-size:clamp(17px,2vw,24px)}
+.lbrow{display:grid;grid-template-columns:70px minmax(0,220px) minmax(0,1fr) 110px;gap:12px;align-items:center;font-weight:900;font-size:clamp(17px,2vw,24px)}
 .lbrow .pts{text-align:right}
 .plus{color:var(--ok);font-size:.8em;margin-left:6px}
-.hostbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#061b13ee;border-top:1px solid #ffffff22;padding:12px clamp(16px,3vw,40px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.qr{background:#fff;padding:14px;border-radius:20px;display:inline-block}
+.hostbar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--paper);border-top:4px solid var(--red);padding:12px clamp(16px,3vw,40px);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 -6px 20px #0003}
+.qr{background:#fff;padding:14px;border-radius:16px;display:inline-block;border:2px solid var(--line)}
 .qr img,.qr canvas{display:block;width:min(300px,60vw)!important;height:auto!important}
 .lobby{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:32px;align-items:center}
-@media(max-width:760px){.lobby{grid-template-columns:1fr}.lbrow{grid-template-columns:32px minmax(0,1fr) 80px}.lbrow .bw{display:none}}
-.code{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:.12em;color:var(--gold)}
-.ansrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:10px 16px;border-radius:14px;background:#ffffff12;font-weight:700;font-size:clamp(17px,2vw,24px);align-items:center}
-.ansrow.best{background:#f2c14e33;outline:2px solid var(--gold)}
-.big{font-size:clamp(40px,7vw,90px);font-weight:900;color:var(--gold);line-height:1}
+@media(max-width:760px){.lobby{grid-template-columns:1fr}.lbrow{grid-template-columns:32px minmax(0,1fr) 80px}.lbrow .bw{display:none}.wrap{width:calc(100% - 28px);margin-top:28px}}
+.code{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:.12em;color:var(--red)}
+.ansrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:10px 16px;border-radius:12px;background:#f4e8d4;font-weight:700;font-size:clamp(17px,2vw,24px);align-items:center}
+.ansrow.best{background:#e4efe2;outline:2px solid var(--green)}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:clamp(36px,5.5vw,76px);font-weight:700;color:var(--red);line-height:1}
 .note{font-size:clamp(17px,1.8vw,22px);margin-top:18px}
-.photo{max-width:100%;max-height:60vh;border-radius:18px;border:8px solid #fff;box-shadow:0 10px 30px #0008;transform:rotate(-1.5deg);display:block;margin:20px auto 0}
+.photo{max-width:100%;max-height:52vh;border-radius:6px;border:10px solid #fff;box-shadow:0 10px 30px #0004;transform:rotate(-1.5deg);display:block;margin:20px auto 0}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px;align-items:start}
 .pick{display:grid;gap:12px}
-.pick button{border-radius:18px;text-align:left;padding:16px 20px;font-size:20px}
-.pick button.sel{background:var(--gold);color:#3a2300;box-shadow:0 4px 0 #a37514}
-.pick button.neutral{background:#ffffff22;box-shadow:0 4px 0 #0004}
-.status{position:fixed;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:6;font-size:13px;padding:4px 10px;border-radius:999px;background:#0008}
+.pick button{border-radius:16px;text-align:left;padding:16px 20px;font-size:20px}
+.pick button.sel{background:var(--red);color:#fff;box-shadow:0 3px 0 var(--red2)}
+.pick button.neutral{background:#f1e4cf;color:var(--ink);box-shadow:0 3px 0 #d9c4a5}
+.status{position:fixed;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:6;font-size:13px;padding:4px 10px;border-radius:999px;background:#0008;color:#fff}
 .podium{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin-top:30px}
 .pod{width:min(220px,30vw);text-align:center;font-weight:900}
-.pod .blk{border-radius:16px 16px 0 0;background:var(--gold);color:#3a2300;font-size:clamp(28px,4vw,52px);display:flex;align-items:flex-start;justify-content:center;padding-top:10px}
-.pod.p1 .blk{height:220px}.pod.p2 .blk{height:160px;background:#d9dde3}.pod.p3 .blk{height:120px;background:#d58b4a}
+.pod .blk{border-radius:14px 14px 0 0;background:var(--red);color:#fff;font-family:"Playfair Display",Georgia,serif;font-size:clamp(28px,4vw,52px);display:flex;align-items:flex-start;justify-content:center;padding-top:10px}
+.pod.p1 .blk{height:220px}.pod.p2 .blk{height:160px;background:var(--green)}.pod.p3 .blk{height:120px;background:var(--gold)}
 .pod .nm{font-size:clamp(18px,2.4vw,30px);margin-bottom:8px}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.snow i{position:absolute;top:-20px;color:#fff;opacity:.7;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}.bar{transition:none}}
+.snow{display:none}
 .setup details{margin-top:14px}
 .setup summary{cursor:pointer;font-weight:700}
-.preview{margin-top:8px;color:var(--gold);font-weight:900;min-height:1.5em}
+.preview{margin-top:8px;color:var(--red);font-weight:900;min-height:1.5em}
 .pulse{animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}.pulse{animation:none}}
 </style>
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="status" id="status">Verbinde…</div>
-<main class="wrap" id="app"><h1 class="center" style="margin-top:20vh">Weihnachtsquiz</h1><p class="center muted">Lädt…</p></main>
+<div class="wrap" id="frame"><svg class="mistle" viewBox="0 0 160 200" aria-hidden="true">
+  <line x1="80" y1="0" x2="80" y2="44" stroke="#b3121f" stroke-width="3"/>
+  <g stroke="#3f6b2e" stroke-width="2.2" fill="none" stroke-linecap="round">
+    <path d="M80 60 C78 95 74 130 72 168"/><path d="M79 80 C66 95 54 105 42 112"/><path d="M79 84 C92 98 104 108 118 114"/>
+    <path d="M77 110 C64 124 56 134 50 150"/><path d="M76 112 C90 126 98 138 104 154"/><path d="M74 140 C68 152 64 160 62 172"/>
+  </g>
+  <g fill="#4e8a3c">
+    <ellipse cx="42" cy="108" rx="15" ry="6" transform="rotate(-25 42 108)"/><ellipse cx="34" cy="122" rx="14" ry="5.5" transform="rotate(20 34 122)" fill="#6f9e4f"/>
+    <ellipse cx="120" cy="110" rx="15" ry="6" transform="rotate(25 120 110)"/><ellipse cx="126" cy="125" rx="14" ry="5.5" transform="rotate(-20 126 125)" fill="#6f9e4f"/>
+    <ellipse cx="48" cy="152" rx="14" ry="5.5" transform="rotate(-55 48 152)" fill="#3f7a33"/><ellipse cx="38" cy="146" rx="12" ry="5" transform="rotate(-10 38 146)" fill="#8bb06a"/>
+    <ellipse cx="108" cy="156" rx="14" ry="5.5" transform="rotate(55 108 156)" fill="#3f7a33"/><ellipse cx="118" cy="148" rx="12" ry="5" transform="rotate(10 118 148)" fill="#8bb06a"/>
+    <ellipse cx="62" cy="178" rx="13" ry="5" transform="rotate(-70 62 178)"/><ellipse cx="74" cy="176" rx="13" ry="5" transform="rotate(-100 74 176)" fill="#6f9e4f"/>
+    <ellipse cx="62" cy="92" rx="13" ry="5" transform="rotate(-40 62 92)" fill="#8bb06a"/><ellipse cx="98" cy="94" rx="13" ry="5" transform="rotate(40 98 94)" fill="#3f7a33"/>
+  </g>
+  <g fill="#f7f3e6" stroke="#c9c2a8" stroke-width=".8"><circle cx="76" cy="104" r="4"/><circle cx="84" cy="108" r="4"/><circle cx="72" cy="134" r="3.6"/><circle cx="80" cy="138" r="3.6"/></g>
+  <g fill="#b3121f" stroke="#7d0e17" stroke-width="1.2" stroke-linejoin="round">
+    <path d="M80 52 C68 64 60 76 54 88 L64 86 L66 96 C70 82 76 68 80 56Z"/>
+    <path d="M80 52 C92 64 100 76 106 88 L96 86 L94 96 C90 82 84 68 80 56Z"/>
+    <path d="M78 50 C62 30 38 34 40 48 C42 62 66 60 78 54Z"/>
+    <path d="M82 50 C98 30 122 34 120 48 C118 62 94 60 82 54Z"/>
+  </g>
+  <path d="M48 46 C56 42 66 46 74 50 M112 46 C104 42 94 46 86 50" stroke="#d94a55" stroke-width="2" fill="none" opacity=".7"/>
+  <rect x="73" y="45" width="14" height="13" rx="5" fill="#8f0f1a"/>
+</svg>
+<main id="app"><h1 class="center" style="margin-top:20vh">Weihnachtsquiz</h1><p class="center muted">Lädt…</p></main></div>
 <div class="hostbar" id="hostbar" hidden></div>
 
 <script>
@@ -99,18 +129,18 @@ const QUESTIONS = [
    unit:'Liter', answer:1.6,
    note:'Rund 50 Millionen Liter auf Weihnachtsmärkten plus 64 Millionen aus dem Supermarkt. Das sind etwa 1,6 Liter oder 8 Tassen pro Erwachsenem 🍷'},
   {type:'number', q:'Wie oft wurde „All I Want for Christmas Is You“ allein an Heiligabend 2025 in Deutschland gestreamt?',
-   unit:'Streams', answer:6780000,
+   unit:'Streams', answer:6780000, slider:{min:0,max:10000000,step:10000,start:5000000},
    note:'Rund 6,78 Millionen Mal, an einem einzigen Tag! Knapp dahinter: „Last Christmas“ mit 6,47 Millionen.'},
   {type:'people', q:'Wer von uns war beim allerersten gemeinsamen Weihnachtsmarkt 2021 dabei?', photo:true,
-   extraNames:['André','Susi'], answerNames:['Leonie','Marie','Lynn','André','Susi','Shun'],
+   extraNames:['André','Susi'], img:['wm2021-gruppe.jpg','wm2021-kueche.jpg'], answerNames:['Leonie','Marie','Lynn','André','Susi'],
    note:'Weihnachtsmarkt 2021, so sah das damals aus 📸'},
   {type:'number', q:'In welchem Jahr erschien „Last Christmas“ von Wham!?', unit:'', answer:1984, plain:true,
    note:'Im Dezember 1984. Auf Platz 1 in Großbritannien landete der Song aber erst am 1. Januar 2021, 36 Jahre später!'},
   {type:'choice', q:'In welchem Land gab es den ältesten Weihnachtsmarkt?',
    options:['Deutschland','Österreich','Frankreich','Schweiz'], correct:0,
-   note:'Der Wenzelsmarkt in Bautzen ist schon 1384 belegt. Wien erzählt gern von einem „Dezembermarkt“ 1296, aber dafür gibt es laut der Stadt Wien selbst keine Belege.'},
-  {type:'vote', q:'Spaßfrage: Wer wird heute die meisten Glühweine trinken? 🍷',
-   note:'Das Volk hat gesprochen! Wir zählen nach…'},
+   photo:true,
+   img:'https://commons.wikimedia.org/wiki/Special:FilePath/Bautzen-nach1620-Merian.jpg?width=1200', credit:'Bautzen im 17. Jahrhundert, Kupferstich von Matthäus Merian (gemeinfrei). Kein Bild vom Markt, aber so alt sieht die Stadt hier aus.',
+   note:'Deutschland! Mehrere alte Chroniken berichten: 1384 erlaubte König Wenzel IV. den Bautzenern einen freien Fleischmarkt, jeden Samstag von Ende September bis Weihnachten. Daraus wurde der Wenzelsmarkt. Schriftlich bestätigt hat das 1505 König Wladislaus in einer Urkunde: Der Markt bestehe schon über hundert Jahre. Dresden hat eine Urkunde von 1434. Und Wiens „Dezembermarkt“ von 1296? Laut der Stadt Wien selbst nicht belegt.'},
   {type:'choice', q:'Was essen die meisten Deutschen an Heiligabend?',
    options:['Gans','Raclette','Kartoffelsalat mit Würstchen','Fondue'], correct:2,
    note:'Der Klassiker schlechthin: Kartoffelsalat mit Würstchen 🌭'},
@@ -121,9 +151,10 @@ const QUESTIONS = [
    unit:'Bäume', answer:24000000,
    note:'Rund 23 bis 25 Millionen Bäume pro Jahr, etwa 19 Millionen davon aus Deutschland. Die meisten anderen kommen aus Dänemark 🎄'},
   {type:'choice', q:'Hat Coca-Cola den roten Weihnachtsmann erfunden?',
-   options:['Ja','Nein'], correct:1,
+   options:['Ja','Nein'], correct:1, photo:true,
+   img:'nast-santa.jpg', credit:'„Merry Old Santa Claus“ von Thomas Nast, Harper’s Weekly, 1. Januar 1881 (später koloriert)',
    note:'Den rundlichen, fröhlichen Weihnachtsmann in Rot-Weiß hat schon im 19. Jahrhundert der Zeichner Thomas Nast geprägt, übrigens ein Auswanderer aus der Pfalz. Coca-Cola hat ihn ab 1931 durch den Maler Haddon Sundblom nur weltberühmt gemacht.'},
-  {type:'number', q:'Wie viel Prozent Alkohol muss ein Glühwein laut Gesetz mindestens haben?', unit:'%', answer:7,
+  {type:'number', q:'Wie viel Prozent Alkohol muss ein Glühwein laut Gesetz mindestens haben?', unit:'%', answer:7, answerText:'mind. 7 %, max. 14,5 %',
    note:'Mindestens 7 % und höchstens 14,5 %. Wasser und Schnaps dürfen übrigens gar nicht rein!'},
   {type:'choice', q:'Ein Augsburger Winzer füllte 1956 als Erster Glühwein in Flaschen ab. Was bekam er dafür?',
    options:['Einen Preis','Ein Bußgeld','Einen Orden','Einen Werbevertrag'], correct:1,
@@ -207,8 +238,8 @@ function host(){
   /* IndexedDB for photos (stay on this laptop only) */
   let dbp=null;
   function idb(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('wq-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbp}
-  async function putPhoto(i,blob){try{const d=await idb();d.transaction('p','readwrite').objectStore('p').put(blob,i)}catch(e){}photos[i]=URL.createObjectURL(blob)}
-  async function loadPhotos(){try{const d=await idb();await Promise.all(QUESTIONS.map((q,i)=>q.photo?new Promise(r=>{const g=d.transaction('p').objectStore('p').get(i);g.onsuccess=()=>{if(g.result)photos[i]=URL.createObjectURL(g.result);r()};g.onerror=r}):0))}catch(e){}}
+  async function putPhoto(i,files){const arr=[...files];try{const d=await idb();d.transaction('p','readwrite').objectStore('p').put(arr,i)}catch(e){}photos[i]=arr.map(b=>URL.createObjectURL(b))}
+  async function loadPhotos(){try{const d=await idb();await Promise.all(QUESTIONS.map((q,i)=>q.photo?new Promise(r=>{const g=d.transaction('p').objectStore('p').get(i);g.onsuccess=()=>{const v=g.result;if(v){const arr=Array.isArray(v)?v:[v];if(arr.length)photos[i]=arr.map(b=>URL.createObjectURL(b))}r()};g.onerror=r}):0))}catch(e){}}
 
   const topic=()=>PREFIX+H.code;
   const joinUrl=()=>`${baseUrl}?r=${H.code}&b=${H.b}`;
@@ -236,7 +267,7 @@ function host(){
     const qi=H.qi,q=QUESTIONS[qi];
     const S={phase:H.phase,qi,n:QUESTIONS.length,players:plist().map(p=>({pid:p.pid,name:p.name,emo:p.emo,score:p.score})),t:Date.now()};
     if(q){
-      S.q={type:q.type,q:q.q,unit:q.unit||'',plain:!!q.plain,options:q.options||null,opts:H.opts[qi]||null};
+      S.q={type:q.type,q:q.q,unit:q.unit||'',plain:!!q.plain,slider:q.slider||null,answerText:q.answerText||null,options:q.options||null,opts:H.opts[qi]||null};
       S.answered=Object.keys(ans(qi));
       if(H.phase==='reveal'||H.phase==='board'||H.phase==='end'){
         S.reveal={answers:ans(qi),gained:H.gained[qi]||{},note:q.note||'',answer:q.answer??null,correct:q.type==='choice'?q.correct:(H.correct[qi]||null)};
@@ -339,7 +370,7 @@ function host(){
           <div class="chips" id="pl">${plist().map(p=>`<button class="chip" data-kick="${esc(p.pid)}" title="Klicken zum Entfernen" style="box-shadow:none;min-height:0">${esc(p.emo)} ${esc(p.name)}</button>`).join('')||'<span class="muted pulse">Warte auf Mitspielerinnen…</span>'}</div>
           <details class="setup card" style="margin-top:26px"><summary>Einstellungen (nur du siehst das)</summary>
             <p><label>Dein Name, damit du bei „Wer von uns…?“ auch zur Auswahl stehst:<br><input type="text" id="hn" value="${esc(H.hostName)}" maxlength="24"></label></p>
-            ${QUESTIONS.map((qq,i)=>qq.photo?`<p>Foto für Frage ${i+1} (${esc(qq.q.slice(0,40))}…):<br><input type="file" accept="image/*" data-ph="${i}"> ${photos[i]?'✅ Foto gewählt':''}</p>`:'').join('')}
+            ${QUESTIONS.map((qq,i)=>qq.photo?`<p>Foto für Frage ${i+1} (${esc(qq.q.slice(0,40))}…):<br><input type="file" accept="image/*" multiple data-ph="${i}"> ${photos[i]?'✅ '+photos[i].length+(photos[i].length>1?' Fotos':' Foto')+' gewählt':''}<br><small class="muted">Mehrere Fotos auf einmal markieren geht auch.</small></p>`:'').join('')}
             <p class="muted">Das Foto bleibt nur auf diesem Laptop und wird nirgends hochgeladen. Klick auf einen Namen oben entfernt ihn (z. B. bei doppelten Anmeldungen).</p>
           </details>
         </div></div>`;
@@ -347,7 +378,7 @@ function host(){
       $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(joinUrl());$('#copied').textContent='Kopiert ✓'}catch(e){$('#copied').textContent='Bitte Link oben markieren und kopieren'}};
       app.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{const p=b.dataset.kick;if(b.dataset.sure){delete H.players[p];H.order=H.order.filter(x=>x!==p);publish();render()}else{b.dataset.sure=1;b.textContent='Entfernen?'}});
       $('#hn').onchange=e=>{H.hostName=e.target.value.trim();save()};
-      app.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=async()=>{const f=inp.files[0];if(f){await putPhoto(+inp.dataset.ph,f);render()}});
+      app.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=async()=>{if(inp.files.length){await putPhoto(+inp.dataset.ph,inp.files);render()}});
       return;
     }
     if(H.phase==='end'){
@@ -383,15 +414,17 @@ function host(){
     }
     /* reveal */
     const g=H.gained[qi]||{};
+    const own=photos[qi]||[],srcs=own.length?own:[].concat(q.img||[]);
+    const pic=srcs.length?`<figure style="margin:0;display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center">${srcs.map((u,k)=>`<img class="photo" src="${esc(u)}" alt="Bild zur Auflösung" style="max-width:100%;max-height:${srcs.length>1?'40vh':'52vh'};border-width:7px;transform:rotate(${k%2?1.5:-1.5}deg);margin:10px 0 0" onerror="this.remove()">`).join('')}${!own.length&&q.credit?`<figcaption class="muted center" style="font-size:14px;width:100%">${esc(q.credit)}</figcaption>`:''}</figure>`:'';
     const who=pid=>{const p=H.players[pid];return p?`${p.emo} ${p.name}`:'?'};
     let body='';
     if(q.type==='number'){
       const rows=Object.entries(A).map(([p,v])=>({p,v,d:Math.abs(v-q.answer)})).sort((a,b)=>a.d-b.d);
-      body=`<div class="cols"><div><p class="muted" style="margin:0">Richtige Antwort</p><div class="big">${esc(fmtQ(q,q.answer))}</div><p class="note">${esc(q.note||'')}</p></div>
+      body=`<div class="cols"><div><p class="muted" style="margin:0">Richtige Antwort</p><div class="big">${esc(q.answerText||fmtQ(q,q.answer))}</div><p class="note">${esc(q.note||'')}</p>${pic}</div>
         <div style="display:grid;gap:8px">${rows.map((r,i)=>`<div class="ansrow ${g[r.p]===POINTS_NUMBER[0]?'best':''}"><span>${esc(who(r.p))}</span><span>${esc(fmtQ(q,r.v))}</span><span>${g[r.p]?`<b style="color:var(--ok)">+${g[r.p]}</b>`:''}</span></div>`).join('')||'<p class="muted">Keine Antworten.</p>'}</div></div>`;
     }else if(q.type==='choice'){
       const total=Math.max(1,Object.keys(A).length);
-      body=`<div class="opts">${q.options.map((o,i)=>{const vs=Object.entries(A).filter(([,v])=>v===i).map(([p])=>p);return`<div class="opt c${i%6} ${i===q.correct?'right':'dim'}"><div>${i===q.correct?'✅ ':''}${esc(o)}</div><div class="bar" style="width:${vs.length/total*100}%;background:#fff8;height:10px;margin:10px 0"></div><div class="chips">${vs.map(p=>`<span class="chip small" style="background:#0003">${esc(who(p))}</span>`).join('')}</div></div>`}).join('')}</div><p class="note">${esc(q.note||'')}</p>`;
+      body=`<div class="opts rv">${q.options.map((o,i)=>{const vs=Object.entries(A).filter(([,v])=>v===i).map(([p])=>p);return`<div class="opt c${i%6} ${i===q.correct?'right':'dim'}"><div>${i===q.correct?'✅ ':''}${esc(o)}</div><div class="bar" style="width:${vs.length/total*100}%;background:#fff8;height:10px;margin:10px 0"></div><div class="chips">${vs.map(p=>`<span class="chip small" style="background:#0003;color:#fff;border-color:#fff6">${esc(who(p))}</span>`).join('')}</div></div>`}).join('')}</div>${pic?`<div class="cols" style="margin-top:10px"><p class="note">${esc(q.note||'')}</p>${pic}</div>`:`<p class="note">${esc(q.note||'')}</p>`}`;
     }else{
       const C=new Set(q.type==='people'?(H.correct[qi]||[]):[]);
       const counts=(H.opts[qi]||[]).map(o=>({o,vs:Object.entries(A).filter(([,v])=>Array.isArray(v)?v.includes(o.id):v===o.id).map(([p])=>p)}));
@@ -399,7 +432,7 @@ function host(){
       const top=counts[0]?.vs.length||0;
       body=`<div class="cols"><div style="display:grid;gap:10px">${counts.map(({o,vs})=>`<div class="ansrow ${q.type==='people'?(C.has(o.id)?'best':''):(vs.length===top&&top>0?'best':'')}" style="grid-template-columns:minmax(0,180px) minmax(0,1fr) auto"><span>${q.type==='people'?(C.has(o.id)?'✅':'❌'):(vs.length===top&&top>0?'👑':'')} ${esc(o.name)}</span><span class="chips">${vs.map(p=>`<span class="chip small">${esc(who(p))}</span>`).join('')}</span><span>${vs.length}</span></div>`).join('')}</div>
         <div>${q.type==='people'?`<div style="display:grid;gap:6px;margin-bottom:10px">${Object.keys(A).map(p=>`<div class="row" style="justify-content:space-between"><span>${esc(who(p))}</span><b style="color:var(--ok)">${g[p]?'+'+g[p]:'0'}</b></div>`).join('')}</div>`:''}
-        <p class="note" style="margin-top:0">${esc(q.note||'')}</p>${photos[qi]?`<img class="photo" src="${photos[qi]}" alt="Foto zur Auflösung">`:''}</div></div>`;
+        <p class="note" style="margin-top:0">${esc(q.note||'')}</p>${pic}</div></div>`;
     }
     app.innerHTML=head+body;
   }
@@ -468,7 +501,10 @@ function player(){
       if(S.phase==='pick'){app.innerHTML=head+`<p class="center muted pulse" style="font-size:20px">Gleich kommt die Auflösung…</p>`;return}
       const qi=S.qi;
       let body='';
-      if(q.type==='number'){
+      if(q.type==='number'&&q.slider){
+        const sl=q.slider,cur=draft[qi]??sl.start??Math.round((sl.min+sl.max)/2);
+        body=`<form id="f" style="display:grid;gap:14px"><div class="big center" id="slv" style="font-size:clamp(30px,9vw,48px)">${esc(fmt(+cur))}</div><input type="range" id="sl" min="${sl.min}" max="${sl.max}" step="${sl.step}" value="${cur}" style="width:100%;accent-color:var(--red);height:40px"><div class="row muted" style="justify-content:space-between;font-size:14px"><span>${esc(fmt(sl.min))}</span><span>${esc(fmt(sl.max))}</span></div><button>Abschicken</button></form>`;
+      }else if(q.type==='number'){
         body=`<form id="f" style="display:grid;gap:12px"><input type="text" id="num" inputmode="decimal" autocomplete="off" placeholder="Deine Schätzung${q.unit?' in '+esc(q.unit):''}" value="${esc(draft[qi]??'')}"><div class="preview" id="pv"></div><button>Abschicken</button></form><p class="muted" style="font-size:14px">Tipp: „6,5 Mio“ oder „1.200“ geht auch.</p>`;
       }else if(q.type==='choice'){
         body=`<div class="pick">${q.options.map((o,i)=>`<button class="opt c${i%6} ${draft[qi]!=null&&draft[qi]!==i?'dim':''}" data-v="${i}" style="border-radius:18px">${'ABCDEF'[i]}  ${esc(o)}</button>`).join('')}</div>`;
@@ -480,7 +516,11 @@ function player(){
       }
       app.innerHTML=head+body+`<p id="ok" class="center" style="font-weight:700">${okText()}</p>`;
       const submit=v=>{pending={t:'ans',qi,v};submitted[qi]=1;send(pending);render()};
-      if(q.type==='number'){
+      if(q.type==='number'&&q.slider){
+        const sl=$('#sl'),out=$('#slv');
+        sl.oninput=()=>{draft[qi]=+sl.value;out.textContent=fmt(+sl.value)};
+        $('#f').onsubmit=e=>{e.preventDefault();draft[qi]=+sl.value;submit(+sl.value)};
+      }else if(q.type==='number'){
         const inp=$('#num'),pv=$('#pv');
         const up=()=>{draft[qi]=inp.value;const n=parseNum(inp.value);pv.textContent=inp.value?(isFinite(n)?'= '+(q.plain?String(n):fmt(n))+(q.unit?' '+q.unit:''):'Das ist keine Zahl 🤔'):''};
         inp.oninput=up;up();
@@ -496,7 +536,7 @@ function player(){
     const R=S.reveal||{},mine=R.answers?R.answers[me.pid]:undefined,got=(R.gained||{})[me.pid]||0;
     const nameOf=id=>((q.opts||[]).find(o=>o.id===id)||{}).name||'?';
     let right='',yours='';
-    if(q.type==='number'){right=q.plain?String(R.answer):fmt(R.answer)+(q.unit?' '+q.unit:'');yours=mine==null?'–':(q.plain?String(mine):fmt(mine)+(q.unit?' '+q.unit:''))}
+    if(q.type==='number'){right=q.answerText||(q.plain?String(R.answer):fmt(R.answer)+(q.unit?' '+q.unit:''));yours=mine==null?'–':(q.plain?String(mine):fmt(mine)+(q.unit?' '+q.unit:''))}
     else if(q.type==='choice'){right=q.options[R.correct];yours=mine==null?'–':q.options[mine]}
     else if(q.type==='people'){right=(R.correct||[]).map(nameOf).join(', ')||'–';yours=Array.isArray(mine)&&mine.length?mine.map(nameOf).join(', '):'–'}
     else{yours=mine==null?'–':nameOf(mine)}

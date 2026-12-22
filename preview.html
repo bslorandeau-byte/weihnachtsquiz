@@ -131,12 +131,12 @@ const QUESTIONS = [
   {type:'number', q:'Wie oft wurde „All I Want for Christmas Is You“ allein an Heiligabend 2025 in Deutschland gestreamt?',
    unit:'Streams', answer:6780000, slider:{min:0,max:10000000,step:10000,start:5000000},
    note:'Rund 6,78 Millionen Mal, an einem einzigen Tag! Knapp dahinter: „Last Christmas“ mit 6,47 Millionen.'},
-  {type:'people', q:'Wer von uns war beim allerersten gemeinsamen Weihnachtsmarkt 2021 dabei?', photo:true,
+  {id:'markt2021', type:'people', q:'Wer von uns war beim allerersten gemeinsamen Weihnachtsmarkt 2021 dabei?', photo:true,
    fixedNames:['André','Anna','Gwyni','Lea','Leonie','Lynn','Marie (blond)','Marie (gebrochenes Bein)','Susi'], img:['wm2021-gruppe.jpg','wm2021-kueche.jpg'], answerNames:['André','Leonie','Lynn','Susi','Marie (gebrochenes Bein)'],
    note:'Weihnachtsmarkt 2021, so sah das damals aus 📸'},
   {type:'number', q:'In welchem Jahr erschien „Last Christmas“ von Wham!?', unit:'', answer:1984, plain:true,
    note:'Im Dezember 1984. Auf Platz 1 in Großbritannien landete der Song aber erst am 1. Januar 2021, 36 Jahre später!'},
-  {type:'choice', q:'In welchem Land gab es den ältesten Weihnachtsmarkt?',
+  {id:'bautzen', type:'choice', q:'In welchem Land gab es den ältesten Weihnachtsmarkt?',
    options:['Deutschland','Österreich','Frankreich','Schweiz'], correct:0,
    photo:true,
    img:'https://commons.wikimedia.org/wiki/Special:FilePath/Bautzen-nach1620-Merian.jpg?width=1200', credit:'Bautzen im 17. Jahrhundert, Kupferstich von Matthäus Merian (gemeinfrei). Kein Bild vom Markt, aber so alt sieht die Stadt hier aus.',
@@ -144,16 +144,16 @@ const QUESTIONS = [
   {type:'choice', q:'Was essen die meisten Deutschen an Heiligabend?',
    options:['Gans','Raclette','Kartoffelsalat mit Würstchen','Fondue'], correct:2,
    note:'Der Klassiker schlechthin: Kartoffelsalat mit Würstchen 🌭'},
-  {type:'choice', q:'Was verschenken die Deutschen zu Weihnachten am meisten?',
-   options:['Socken','Gutscheine oder Geld','Bücher','Süßigkeiten'], correct:1,
-   note:'Fast jede zweite Person (48 %) verschenkt Gutscheine oder Geld. Romantik ist eben auch eine Frage der Planung 😄'},
   {type:'number', q:'Wie viele echte Weihnachtsbäume werden in Deutschland pro Jahr verkauft?',
    unit:'Bäume', answer:24000000,
    note:'Rund 23 bis 25 Millionen Bäume pro Jahr, etwa 19 Millionen davon aus Deutschland. Die meisten anderen kommen aus Dänemark 🎄'},
-  {type:'choice', q:'Hat Coca-Cola den roten Weihnachtsmann erfunden?',
+  {id:'cocacola', type:'choice', q:'Hat Coca-Cola den roten Weihnachtsmann erfunden?',
    options:['Ja','Nein'], correct:1, photo:true,
    img:'nast-santa.jpg', credit:'„Merry Old Santa Claus“ von Thomas Nast, Harper’s Weekly, 1. Januar 1881 (später koloriert)',
    note:'Den rundlichen, fröhlichen Weihnachtsmann in Rot-Weiß hat schon im 19. Jahrhundert der Zeichner Thomas Nast geprägt, übrigens ein Auswanderer aus der Pfalz. Coca-Cola hat ihn ab 1931 durch den Maler Haddon Sundblom nur weltberühmt gemacht.'},
+  {type:'choice', q:'Was verschenken die Deutschen zu Weihnachten am meisten?',
+   options:['Socken','Gutscheine oder Geld','Bücher','Süßigkeiten'], correct:1,
+   note:'Fast jede zweite Person (48 %) verschenkt Gutscheine oder Geld. Romantik ist eben auch eine Frage der Planung 😄'},
   {type:'number', q:'Wie viel Prozent Alkohol muss ein Glühwein laut Gesetz mindestens haben?', unit:'%', answer:7, answerText:'mind. 7 %, max. 14,5 %',
    note:'Mindestens 7 % und höchstens 14,5 %. Wasser und Schnaps dürfen übrigens gar nicht rein!'},
   {type:'choice', q:'Ein Augsburger Winzer füllte 1956 als Erster Glühwein in Flaschen ab. Was bekam er dafür?',
@@ -238,8 +238,8 @@ function host(){
   /* IndexedDB for photos (stay on this laptop only) */
   let dbp=null;
   function idb(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('wq-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbp}
-  async function putPhoto(i,files){const arr=[...files];try{const d=await idb();d.transaction('p','readwrite').objectStore('p').put(arr,i)}catch(e){}photos[i]=arr.map(b=>URL.createObjectURL(b))}
-  async function loadPhotos(){try{const d=await idb();await Promise.all(QUESTIONS.map((q,i)=>q.photo?new Promise(r=>{const g=d.transaction('p').objectStore('p').get(i);g.onsuccess=()=>{const v=g.result;if(v){const arr=Array.isArray(v)?v:[v];if(arr.length)photos[i]=arr.map(b=>URL.createObjectURL(b))}r()};g.onerror=r}):0))}catch(e){}}
+  async function putPhoto(i,files){const arr=[...files];try{const d=await idb();d.transaction('p','readwrite').objectStore('p').put(arr,QUESTIONS[i].id||i)}catch(e){}photos[i]=arr.map(b=>URL.createObjectURL(b))}
+  async function loadPhotos(){try{const d=await idb();await Promise.all(QUESTIONS.map((q,i)=>q.photo?new Promise(r=>{const g=d.transaction('p').objectStore('p').get(q.id||i);g.onsuccess=()=>{const v=g.result;if(v){const arr=Array.isArray(v)?v:[v];if(arr.length)photos[i]=arr.map(b=>URL.createObjectURL(b))}r()};g.onerror=r}):0))}catch(e){}}
 
   const topic=()=>PREFIX+H.code;
   const joinUrl=()=>`${baseUrl}?r=${H.code}&b=${H.b}`;

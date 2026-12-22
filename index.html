@@ -119,7 +119,15 @@ const QUESTIONS = [
    note:'Fast jede zweite Person (48 %) verschenkt Gutscheine oder Geld. Romantik ist eben auch eine Frage der Planung 😄'},
   {type:'number', q:'Wie viele echte Weihnachtsbäume werden in Deutschland pro Jahr verkauft?',
    unit:'Bäume', answer:24000000,
-   note:'Rund 23 bis 25 Millionen Bäume pro Jahr, etwa 19 Millionen davon aus Deutschland. Die meisten anderen kommen aus Dänemark 🎄'}
+   note:'Rund 23 bis 25 Millionen Bäume pro Jahr, etwa 19 Millionen davon aus Deutschland. Die meisten anderen kommen aus Dänemark 🎄'},
+  {type:'choice', q:'Hat Coca-Cola den roten Weihnachtsmann erfunden?',
+   options:['Ja','Nein'], correct:1,
+   note:'Den rundlichen, fröhlichen Weihnachtsmann in Rot-Weiß hat schon im 19. Jahrhundert der Zeichner Thomas Nast geprägt, übrigens ein Auswanderer aus der Pfalz. Coca-Cola hat ihn ab 1931 durch den Maler Haddon Sundblom nur weltberühmt gemacht.'},
+  {type:'number', q:'Wie viel Prozent Alkohol muss ein Glühwein laut Gesetz mindestens haben?', unit:'%', answer:7,
+   note:'Mindestens 7 % und höchstens 14,5 %. Wasser und Schnaps dürfen übrigens gar nicht rein!'},
+  {type:'choice', q:'Ein Augsburger Winzer füllte 1956 als Erster Glühwein in Flaschen ab. Was bekam er dafür?',
+   options:['Einen Preis','Ein Bußgeld','Einen Orden','Einen Werbevertrag'], correct:1,
+   note:'Ein Bußgeld! Glühwein gab es im Weingesetz noch gar nicht, und Zucker im Wein war verboten.'}
 ];
 const POINTS_NUMBER=[100,60,30];   // Schätzfragen: 1., 2., 3. Platz
 const POINTS_CORRECT=100;          // Multiple Choice / Personenfrage

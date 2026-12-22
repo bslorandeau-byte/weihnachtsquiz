@@ -132,7 +132,7 @@ const QUESTIONS = [
    unit:'Streams', answer:6780000, slider:{min:0,max:10000000,step:10000,start:5000000},
    note:'Rund 6,78 Millionen Mal, an einem einzigen Tag! Knapp dahinter: „Last Christmas“ mit 6,47 Millionen.'},
   {type:'people', q:'Wer von uns war beim allerersten gemeinsamen Weihnachtsmarkt 2021 dabei?', photo:true,
-   extraNames:['André','Susi'], img:['wm2021-gruppe.jpg','wm2021-kueche.jpg'], answerNames:['Leonie','Marie','Lynn','André','Susi'],
+   fixedNames:['André','Anna','Gwyni','Lea','Leonie','Lynn','Marie (blond)','Marie (gebrochenes Bein)','Susi'], img:['wm2021-gruppe.jpg','wm2021-kueche.jpg'], answerNames:['André','Leonie','Lynn','Susi','Marie (gebrochenes Bein)'],
    note:'Weihnachtsmarkt 2021, so sah das damals aus 📸'},
   {type:'number', q:'In welchem Jahr erschien „Last Christmas“ von Wham!?', unit:'', answer:1984, plain:true,
    note:'Im Dezember 1984. Auf Platz 1 in Großbritannien landete der Song aber erst am 1. Januar 2021, 36 Jahre später!'},
@@ -317,7 +317,7 @@ function host(){
         H.qi=qi+1;H.phase='question';
         const nq=QUESTIONS[H.qi];
         if(nq.type==='people'||nq.type==='vote'){
-          H.opts[H.qi]=optionList(nq.extraNames);
+          H.opts[H.qi]=nq.fixedNames?nq.fixedNames.map(n=>({id:'n:'+n,name:n})):optionList(nq.extraNames);
           if(nq.type==='people'&&nq.answerNames&&nq.answerNames.length){const want=nq.answerNames.map(s=>s.toLowerCase().trim());H.correct[H.qi]=H.opts[H.qi].filter(o=>want.includes(o.name.toLowerCase().trim())).map(o=>o.id)}
         }
       }

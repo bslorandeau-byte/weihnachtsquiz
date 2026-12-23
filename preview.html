@@ -239,7 +239,10 @@ function host(){
   let dbp=null;
   function idb(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{try{const r=indexedDB.open('wq-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});return dbp}
   async function putPhoto(i,files){const arr=[...files];try{const d=await idb();d.transaction('p','readwrite').objectStore('p').put(arr,QUESTIONS[i].id||i)}catch(e){}photos[i]=arr.map(b=>URL.createObjectURL(b))}
-  async function loadPhotos(){try{const d=await idb();await Promise.all(QUESTIONS.map((q,i)=>q.photo?new Promise(r=>{const g=d.transaction('p').objectStore('p').get(q.id||i);g.onsuccess=()=>{const v=g.result;if(v){const arr=Array.isArray(v)?v:[v];if(arr.length)photos[i]=arr.map(b=>URL.createObjectURL(b))}r()};g.onerror=r}):0))}catch(e){}}
+  let thanksPhotos=null;
+  async function loadThanks(){try{const d=await idb();await new Promise(r=>{const g=d.transaction('p').objectStore('p').get('danke');g.onsuccess=()=>{const v=g.result;if(v&&v.length)thanksPhotos=v.map(b=>URL.createObjectURL(b));r()};g.onerror=r})}catch(e){}}
+  async function putThanks(files){const arr=[...files];try{const d=await idb();d.transaction('p','readwrite').objectStore('p').put(arr,'danke')}catch(e){}thanksPhotos=arr.map(b=>URL.createObjectURL(b))}
+  async function loadPhotos(){loadThanks();try{const d=await idb();await Promise.all(QUESTIONS.map((q,i)=>q.photo?new Promise(r=>{const g=d.transaction('p').objectStore('p').get(q.id||i);g.onsuccess=()=>{const v=g.result;if(v){const arr=Array.isArray(v)?v:[v];if(arr.length)photos[i]=arr.map(b=>URL.createObjectURL(b))}r()};g.onerror=r}):0))}catch(e){}}
 
   const topic=()=>PREFIX+H.code;
   const joinUrl=()=>`${baseUrl}?r=${H.code}&b=${H.b}`;
@@ -265,11 +268,11 @@ function host(){
 
   function publicState(){
     const qi=H.qi,q=QUESTIONS[qi];
-    const S={phase:H.phase,qi,n:QUESTIONS.length,players:plist().map(p=>({pid:p.pid,name:p.name,emo:p.emo,score:p.score})),t:Date.now()};
+    const S={phase:H.phase==='thanks'?'board':H.phase,thanks:H.phase==='thanks',qi,n:QUESTIONS.length,players:plist().map(p=>({pid:p.pid,name:p.name,emo:p.emo,score:p.score})),t:Date.now()};
     if(q){
       S.q={type:q.type,q:q.q,unit:q.unit||'',plain:!!q.plain,slider:q.slider||null,answerText:q.answerText||null,options:q.options||null,opts:H.opts[qi]||null};
       S.answered=Object.keys(ans(qi));
-      if(H.phase==='reveal'||H.phase==='board'||H.phase==='end'){
+      if(H.phase==='reveal'||H.phase==='board'||H.phase==='thanks'||H.phase==='end'){
         S.reveal={answers:ans(qi),gained:H.gained[qi]||{},note:q.note||'',answer:q.answer??null,correct:q.type==='choice'?q.correct:(H.correct[qi]||null)};
       }
     }
@@ -312,7 +315,7 @@ function host(){
   function advance(){
     const qi=H.qi,q=QUESTIONS[qi];
     if(H.phase==='lobby'||H.phase==='board'){
-      if(H.phase==='board'&&qi>=QUESTIONS.length-1){H.phase='end'}
+      if(H.phase==='board'&&qi>=QUESTIONS.length-1){H.phase='thanks'}
       else{
         H.qi=qi+1;H.phase='question';
         const nq=QUESTIONS[H.qi];
@@ -321,6 +324,7 @@ function host(){
           if(nq.type==='people'&&nq.answerNames&&nq.answerNames.length){const want=nq.answerNames.map(s=>s.toLowerCase().trim());H.correct[H.qi]=H.opts[H.qi].filter(o=>want.includes(o.name.toLowerCase().trim())).map(o=>o.id)}
         }
       }
+    }else if(H.phase==='thanks'){H.phase='end'
     }else if(H.phase==='question'){
       if(q.type==='people'){H.phase='pick'}else reveal();
     }else if(H.phase==='pick'){reveal()}
@@ -341,7 +345,7 @@ function host(){
 
   function nextLabel(){
     const last=H.qi>=QUESTIONS.length-1;
-    return {lobby:'Quiz starten ▶',question:'Auflösen ✨',pick:'Auflösen ✨',reveal:(QUESTIONS[H.qi]?.type==='vote'&&last)?'Siegerehrung 🏆':'Zwischenstand 📊',board:last?'Siegerehrung 🏆':'Nächste Frage ▶',end:''}[H.phase];
+    return {lobby:'Quiz starten ▶',question:'Auflösen ✨',pick:'Auflösen ✨',reveal:(QUESTIONS[H.qi]?.type==='vote'&&last)?'Siegerehrung 🏆':'Zwischenstand 📊',board:last?'Weiter 💝':'Nächste Frage ▶',thanks:'Siegerehrung 🏆',end:''}[H.phase];
   }
 
   function renderBar(){
@@ -379,6 +383,14 @@ function host(){
       app.querySelectorAll('[data-kick]').forEach(b=>b.onclick=()=>{const p=b.dataset.kick;if(b.dataset.sure){delete H.players[p];H.order=H.order.filter(x=>x!==p);publish();render()}else{b.dataset.sure=1;b.textContent='Entfernen?'}});
       $('#hn').onchange=e=>{H.hostName=e.target.value.trim();save()};
       app.querySelectorAll('[data-ph]').forEach(inp=>inp.onchange=async()=>{if(inp.files.length){await putPhoto(+inp.dataset.ph,inp.files);render()}});
+      return;
+    }
+    if(H.phase==='thanks'){
+      const srcs=thanksPhotos||['wm2021-gruppe.jpg','danke-1.jpg','danke-2.jpg','danke-3.jpg','wm2021-kueche.jpg'];
+      app.innerHTML=`<div class="center"><h1>Danke fürs Mitmachen!</h1><p style="font-size:clamp(18px,2vw,24px);margin:12px 0 0">Auf viele weitere Weihnachtsmärkte zusammen 🎄🍷</p></div>
+        <div style="display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:center;margin-top:18px">${srcs.map((u,k)=>`<img class="photo" src="${esc(u)}" alt="Erinnerungsfoto" style="max-width:${srcs.length>2?'31%':'46%'};max-height:${srcs.length>4?'25vh':'52vh'};border-width:7px;margin:8px 0 0;transform:rotate(${[-2,1.5,-1,2,-1.5][k%5]}deg)" onerror="this.remove()">`).join('')}</div>
+        <details style="margin-top:26px" class="muted"><summary style="cursor:pointer">Andere Fotos auswählen (nur auf diesem Laptop)</summary><p><input type="file" accept="image/*" multiple id="tf"> Mehrere auf einmal markieren geht.</p></details>`;
+      $('#tf').onchange=async e=>{if(e.target.files.length){await putThanks(e.target.files);render()}};
       return;
     }
     if(H.phase==='end'){
@@ -491,6 +503,10 @@ function player(){
       return;
     }
     const q=S.q;if(!q)return;
+    if(S.phase==='board'&&S.thanks){
+      app.innerHTML=hdr+`<div class="center" style="margin-top:6vh"><h2>Danke fürs Mitmachen! 🎄</h2><p class="muted pulse" style="margin-top:16px">Schau auf den großen Bildschirm, gleich kommt die Siegerehrung 🏆</p></div>`;
+      return;
+    }
     if(S.phase==='board'){
       const r=[...S.players].sort((a,b)=>b.score-a.score),i=r.findIndex(p=>p.pid===me.pid);
       app.innerHTML=hdr+`<div class="center" style="margin-top:6vh"><p class="muted">Zwischenstand</p><p class="big">${i>=0?'Platz '+(i+1):''}</p><p style="font-size:20px">von ${r.length}</p><p class="muted pulse">Gleich kommt die nächste Frage…</p></div>`;

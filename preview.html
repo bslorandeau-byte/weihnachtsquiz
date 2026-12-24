@@ -131,9 +131,6 @@ const QUESTIONS = [
   {type:'number', q:'Wie oft wurde „All I Want for Christmas Is You“ allein an Heiligabend 2025 in Deutschland gestreamt?',
    unit:'Streams', answer:6780000,
    note:'Rund 6,78 Millionen Mal, an einem einzigen Tag! Knapp dahinter: „Last Christmas“ mit 6,47 Millionen.'},
-  {id:'markt2021', type:'people', q:'Wer von uns war beim allerersten gemeinsamen Weihnachtsmarkt 2021 dabei?', photo:true,
-   fixedNames:['André','Anna','Gwyni','Lea','Leonie','Lynn','Marie (blond)','Marie (gebrochenes Bein)','Susi'], img:['wm2021-gruppe.jpg','wm2021-kueche.jpg'], answerNames:['André','Leonie','Lynn','Susi','Marie (gebrochenes Bein)'],
-   note:'Weihnachtsmarkt 2021, so sah das damals aus 📸'},
   {type:'number', q:'In welchem Jahr erschien „Last Christmas“ von Wham!?', unit:'', answer:1984, plain:true,
    note:'Im Dezember 1984. Auf Platz 1 in Großbritannien landete der Song aber erst am 1. Januar 2021, 36 Jahre später!'},
   {id:'bautzen', type:'choice', q:'In welchem Land gab es den ältesten Weihnachtsmarkt?',
@@ -273,7 +270,7 @@ function host(){
       S.q={type:q.type,q:q.q,unit:q.unit||'',plain:!!q.plain,slider:q.slider||null,answerText:q.answerText||null,options:q.options||null,opts:H.opts[qi]||null};
       S.answered=Object.keys(ans(qi));
       if(H.phase==='reveal'||H.phase==='board'||H.phase==='thanks'||H.phase==='end'){
-        S.reveal={answers:ans(qi),gained:H.gained[qi]||{},note:q.note||'',answer:q.answer??null,correct:q.type==='choice'?q.correct:(H.correct[qi]||null)};
+        S.reveal={answers:ans(qi),gained:H.gained[qi]||{},note:q.note||'',img:[].concat(q.img||[]).filter(u=>!/^https?:/.test(u)||/^https:/.test(u)),credit:q.credit||'',answer:q.answer??null,correct:q.type==='choice'?q.correct:(H.correct[qi]||null)};
       }
     }
     return S;
@@ -386,8 +383,8 @@ function host(){
       return;
     }
     if(H.phase==='thanks'){
-      const srcs=thanksPhotos||['wm2021-gruppe.jpg','danke-1.jpg','danke-2.jpg','danke-3.jpg','wm2021-kueche.jpg'];
-      app.innerHTML=`<div class="center"><h1>Danke fürs Mitmachen!</h1><p style="font-size:clamp(18px,2vw,24px);margin:12px 0 0">Auf viele weitere Weihnachtsmärkte zusammen 🎄🍷</p></div>
+      const srcs=thanksPhotos||[];
+      app.innerHTML=`<div class="center"><h1>Danke fürs Mitmachen!</h1><p style="font-size:clamp(18px,2vw,24px);margin:12px 0 0">Frohe Weihnachten euch allen 🎄</p></div>
         <div style="display:flex;flex-wrap:wrap;gap:22px;justify-content:center;align-items:center;margin-top:18px">${srcs.map((u,k)=>`<img class="photo" src="${esc(u)}" alt="Erinnerungsfoto" style="max-width:${srcs.length>2?'31%':'46%'};max-height:${srcs.length>4?'25vh':'52vh'};border-width:7px;margin:8px 0 0;transform:rotate(${[-2,1.5,-1,2,-1.5][k%5]}deg)" onerror="this.remove()">`).join('')}</div>
         <details style="margin-top:26px" class="muted"><summary style="cursor:pointer">Andere Fotos auswählen (nur auf diesem Laptop)</summary><p><input type="file" accept="image/*" multiple id="tf"> Mehrere auf einmal markieren geht.</p></details>`;
       $('#tf').onchange=async e=>{if(e.target.files.length){await putThanks(e.target.files);render()}};
@@ -560,7 +557,10 @@ function player(){
       ${q.type==='vote'?'<p style="font-size:22px">Schau auf den großen Bildschirm! 👀</p>':`<p class="muted" style="margin:0">Richtig ist</p><p class="big" style="font-size:clamp(30px,9vw,52px)">${esc(right)}</p>`}
       <p>Deine Antwort: <b>${esc(yours)}</b></p>
       ${q.type==='vote'?'':`<p class="big" style="font-size:44px;color:${got?'var(--ok)':'var(--muted)'}">${got?'+'+got:'+0'}</p>`}
-    </div>`;
+    </div>
+    ${R.note?`<p class="note" style="font-size:18px">${esc(R.note)}</p>`:''}
+    ${(R.img||[]).map(u=>`<img class="photo" src="${esc(u)}" alt="Bild zur Auflösung" style="max-height:none;width:100%;border-width:6px" onerror="this.remove()">`).join('')}
+    ${(R.img||[]).length&&R.credit?`<p class="muted center" style="font-size:13px">${esc(R.credit)}</p>`:''}`;
   }
 }
 }
